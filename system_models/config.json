@@ -1,0 +1,276 @@
+{
+  "created": "2026-12-14T14:56:07",
+  "model_version": "v1 (Experiment 1, 600-student dataset)",
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  },
+  "thresholds": {
+    "low_if_at_least": 0.65,
+    "high_if_at_most": 0.35
+  },
+  "inputs": {
+    "Performance_Test_AI_Used": {
+      "type": "choice",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "default": "no"
+    },
+    "AI_Dependency_Score": {
+      "type": "number",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 3.43,
+      "values": null
+    },
+    "Age": {
+      "type": "number",
+      "min": 15.0,
+      "max": 26.0,
+      "default": 21.0,
+      "values": [
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        20.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0
+      ]
+    },
+    "AI_Critical_Thinking_Score": {
+      "type": "number",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 3.5,
+      "values": [
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0
+      ]
+    },
+    "Daily_AI_Study_Time": {
+      "type": "number",
+      "min": 0.0,
+      "max": 300.0,
+      "default": 90.0,
+      "values": [
+        0.0,
+        30.0,
+        90.0,
+        180.0,
+        300.0
+      ]
+    },
+    "Daily_AI_Usage_Time": {
+      "type": "number",
+      "min": 0.0,
+      "max": 300.0,
+      "default": 45.0,
+      "values": [
+        0.0,
+        15.0,
+        45.0,
+        90.0,
+        180.0,
+        300.0
+      ]
+    },
+    "Independent_Learning_Score": {
+      "type": "number",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 4.0,
+      "values": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ]
+    },
+    "Daily Study Hours": {
+      "type": "number",
+      "min": 30.0,
+      "max": 300.0,
+      "default": 90.0,
+      "values": [
+        30.0,
+        90.0,
+        180.0,
+        300.0
+      ]
+    },
+    "AI_Satisfaction": {
+      "type": "number",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 4.0,
+      "values": [
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0
+      ]
+    },
+    "AI_Thinking_Concern_Score": {
+      "type": "number",
+      "min": 1.0,
+      "max": 5.0,
+      "default": 3.5,
+      "values": [
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0
+      ]
+    },
+    "AI_Usage_Duration": {
+      "type": "number",
+      "min": 0.0,
+      "max": 3.0,
+      "default": 1.5,
+      "values": [
+        0.0,
+        0.125,
+        0.375,
+        0.75,
+        1.5,
+        3.0
+      ]
+    },
+    "AI_Response_Verification": {
+      "type": "choice",
+      "options": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Always"
+      ],
+      "default": "Always"
+    },
+    "Academic_Performance": {
+      "type": "number",
+      "min": 20.0,
+      "max": 90.0,
+      "default": 70.0,
+      "values": [
+        20.0,
+        47.0,
+        60.0,
+        70.0,
+        80.0,
+        90.0
+      ]
+    }
+  },
+  "engineered": {
+    "Dependency_x_AIUsed": [
+      "AI_Dependency_Score",
+      "Performance_Test_AI_Used"
+    ],
+    "Dependency_minus_Critical": [
+      "AI_Dependency_Score",
+      "AI_Critical_Thinking_Score"
+    ],
+    "Benefit_minus_Dependency": [
+      "AI_Learning_Benefit_Score",
+      "AI_Dependency_Score"
+    ],
+    "AI_Study_Share": [
+      "Daily_AI_Study_Time",
+      "Daily_AI_Usage_Time"
+    ],
+    "PromptQ_x_AIUsed": [
+      "Prompt_Quality_Level",
+      "Performance_Test_AI_Used"
+    ]
+  },
+  "ordinal": {
+    "AI_Response_Verification": [
+      "Never",
+      "Rarely",
+      "Sometimes",
+      "Often",
+      "Always"
+    ],
+    "Prompt_Quality_Level": [
+      "Low",
+      "Medium",
+      "High"
+    ]
+  },
+  "tasks": {
+    "rc": {
+      "target": "Retention_Change",
+      "file": "rc_model.joblib",
+      "features": [
+        "Performance_Test_AI_Used",
+        "Dependency_x_AIUsed",
+        "Age",
+        "Dependency_minus_Critical",
+        "AI_Study_Share",
+        "Independent_Learning_Score",
+        "AI_Dependency_Score",
+        "Daily Study Hours",
+        "AI_Satisfaction",
+        "AI_Thinking_Concern_Score"
+      ],
+      "positive_class": "Low",
+      "metrics": {
+        "cv_accuracy": 0.785,
+        "test_accuracy": 0.804,
+        "test_auc": 0.7,
+        "mean_test_20_splits": 0.78,
+        "majority_baseline": 0.713
+      }
+    },
+    "pi": {
+      "target": "Performance_Improvement",
+      "file": "pi_model.joblib",
+      "features": [
+        "Performance_Test_AI_Used",
+        "AI_Thinking_Concern_Score",
+        "Daily Study Hours",
+        "AI_Critical_Thinking_Score",
+        "AI_Dependency_Score",
+        "AI_Usage_Duration",
+        "Age",
+        "AI_Response_Verification",
+        "Dependency_minus_Critical",
+        "Academic_Performance"
+      ],
+      "positive_class": "Low",
+      "metrics": {
+        "cv_accuracy": 0.717,
+        "test_accuracy": 0.646,
+        "test_auc": 0.674,
+        "mean_test_20_splits": 0.693,
+        "majority_baseline": 0.658
+      }
+    }
+  }
+}
